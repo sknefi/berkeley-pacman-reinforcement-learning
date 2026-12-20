@@ -32,6 +32,7 @@ make q3          # Testy piatich stratégií na DiscountGrid
 make q4          # Bonusový test prioritized sweeping
 make q5          # Test Q-learningu z pozorovaných ťahov
 make q6          # Test výberu akcie pomocou epsilon-greedy
+make q7          # Test odpovede k učeniu prechodu cez most
 make test        # Celý autograder
 ```
 
@@ -49,3 +50,4 @@ Odovzdáva sa archív so zdrojovými súbormi celého projektu a stručným opis
 - Q4 – doplnená prioritná aktualizácia hodnôt cez predchodcov a prioritný rad. Autograder potvrdil 1 bonusový bod.
 - Q5 – doplnené ukladanie a aktualizácia Q-hodnôt po pozorovanom ťahu aj výber akcie s najvyššou Q-hodnotou. Autograder potvrdil 5/5 bodov.
 - Q6 – doplnený výber akcie pomocou epsilon-greedy. Agent počas tréningu občas skúsi náhodnú povolenú akciu. Autograder potvrdil 2/2 bodov.
+- Q7 – zodpovedaná otázka o spoľahlivosti učenia prechodu cez most za 50 epizód. Autograder potvrdil 1/1 bod.
