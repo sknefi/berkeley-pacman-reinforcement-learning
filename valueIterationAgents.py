@@ -60,8 +60,17 @@ class ValueIterationAgent(ValueEstimationAgent):
         self.runValueIteration()
 
     def runValueIteration(self):
-        # Write value iteration code here
-        "*** YOUR CODE HERE ***"
+        states = self.mdp.getStates()
+        for _ in range(self.iterations):
+            nextValues = util.Counter()
+            for state in states:
+                actions = self.mdp.getPossibleActions(state)
+                nextValues[state] = max(
+                    (self.computeQValueFromValues(state, action) for action in actions),
+                    default=0.0,
+                )
+            # All states in a batch read from the previous iteration.
+            self.values = nextValues
 
 
     def getValue(self, state):
@@ -76,8 +85,11 @@ class ValueIterationAgent(ValueEstimationAgent):
           Compute the Q-value of action in state from the
           value function stored in self.values.
         """
-        "*** YOUR CODE HERE ***"
-        util.raiseNotDefined()
+        qValue = 0.0
+        for nextState, probability in self.mdp.getTransitionStatesAndProbs(state, action):
+            reward = self.mdp.getReward(state, action, nextState)
+            qValue += probability * (reward + self.discount * self.getValue(nextState))
+        return qValue
 
     def computeActionFromValues(self, state):
         """
@@ -88,8 +100,12 @@ class ValueIterationAgent(ValueEstimationAgent):
           there are no legal actions, which is the case at the
           terminal state, you should return None.
         """
-        "*** YOUR CODE HERE ***"
-        util.raiseNotDefined()
+        actions = self.mdp.getPossibleActions(state)
+        return max(
+            actions,
+            key=lambda action: self.computeQValueFromValues(state, action),
+            default=None,
+        )
 
     def getPolicy(self, state):
         return self.computeActionFromValues(state)

@@ -38,3 +38,4 @@ Odovzdáva sa archív so zdrojovými súbormi celého projektu a stručným opis
 
 - Pripravený štartovací projekt Berkeley, Summer 2026.
 - Overené spustenie Gridworldu a autogradera.
+- Q1 – doplnená dávková iterácia hodnôt, výpočet skóre akcie a výber najlepšej akcie. Autograder potvrdil 5/5 bodov.
