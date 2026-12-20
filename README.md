@@ -28,6 +28,7 @@ make gui-demo    # Automatická hra Pacmana v grafickom okne
 make gridworld   # Jedna epizóda v Gridworlde
 make q1          # Test prvej otázky
 make q2          # Test prechodu cez most
+make q3          # Testy piatich stratégií na DiscountGrid
 make test        # Celý autograder
 ```
 
@@ -41,3 +42,4 @@ Odovzdáva sa archív so zdrojovými súbormi celého projektu a stručným opis
 - Overené spustenie Gridworldu a autogradera.
 - Q1 – doplnená dávková iterácia hodnôt, výpočet skóre akcie a výber najlepšej akcie. Autograder potvrdil 5/5 bodov.
 - Q2 – pri diskonte 0,9 a šume 0,0 agent zvolí cestu cez most. Autograder potvrdil 1/1 bod.
+- Q3 – nastavené štyri trasy k blízkemu alebo vzdialenému východu a stratégia, pri ktorej agent pokračuje v hre. Autograder potvrdil 6/6 bodov.
