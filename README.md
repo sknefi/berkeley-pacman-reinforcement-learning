@@ -1,0 +1,40 @@
+# Berkeley Pacman – Reinforcement Learning
+
+Projekt pre predmet 4IZ435. Vychádza z oficiálneho štartovacieho balíka Berkeley CS 188, Summer 2026.
+
+[Project 3: Reinforcement Learning](https://inst.eecs.berkeley.edu/~cs188/su26/projects/proj3/)
+
+## Prehľad úloh
+
+| Otázka | Úloha | Súbor |
+| --- | --- | --- |
+| Q1 | Implementovať value iteration pre Gridworld. | `valueIterationAgents.py` |
+| Q2–Q3 | Nastaviť parametre tak, aby agent volil požadovanú trasu a správanie. | `analysis.py` |
+| Q4 | Implementovať prioritized sweeping (bonus). | `valueIterationAgents.py` |
+| Q5–Q6 | Implementovať Q-learning a výber akcií pomocou epsilon-greedy. | `qlearningAgents.py` |
+| Q7 | Preskúmať učenie prechodu cez most v Gridworlde. | `analysis.py` |
+| Q8 | Otestovať natrénovaného Q-learning agenta v Pacmanovi na mape `smallGrid`. | `qlearningAgents.py` |
+| Q9 | Implementovať aproximovaný Q-learning s dodanými príznakmi. | `qlearningAgents.py` |
+
+## Spustenie a testovanie
+
+Príkazy spúšťame z koreňa repozitára `reinforcement/`. Make pri prvom spustení vytvorí virtuálne prostredie. Ak je v `.venv-runtime/` dostupný lokálny Python s Tkinterom, použije ho na vytvorenie `.venv-tk`. Pri bežnom `python3` používa `.venv`.
+
+```sh
+make setup       # Pripraví prostredie podľa requirements.txt
+make pacman      # Ukážka Pacmana v termináli
+make gui         # Pacman v grafickom okne, ovládanie šípkami
+make gui-demo    # Automatická hra Pacmana v grafickom okne
+make gridworld   # Jedna epizóda v Gridworlde
+make q1          # Test prvej otázky
+make test        # Celý autograder
+```
+
+Grafický režim potrebuje Python s podporou Tkinter. Pri Homebrew Pythone 3.15 ju pridáva `brew install python-tk@3.15`. Inú inštaláciu Pythonu môžeš vybrať napríklad cez `make gui PYTHON=python3.14 VENV=.venv-gui`. [Tkinter v dokumentácii Pythonu](https://docs.python.org/3/library/tkinter.html)
+
+## Odovzdanie a opis zmien
+
+Odovzdáva sa archív so zdrojovými súbormi celého projektu a stručným opisom vykonaných zmien.
+
+- Pripravený štartovací projekt Berkeley, Summer 2026.
+- Overené spustenie Gridworldu a autogradera.

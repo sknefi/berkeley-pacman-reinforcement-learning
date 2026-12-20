@@ -1,0 +1,3 @@
+# Projekt používa štandardnú knižnicu Pythonu a dodané moduly Berkeley.
+# Pre grafické okno používame Python s modulom Tkinter a knižnicami Tcl/Tk.
+# Pri Homebrew Pythone 3.15 ich dodáva brew install python-tk@3.15.
