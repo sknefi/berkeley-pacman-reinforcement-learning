@@ -7,7 +7,7 @@ PACMAN_DEMO_ARGS := -l smallGrid -p GreedyAgent -f -n 1
 
 .DEFAULT_GOAL := pacman
 
-.PHONY: setup pacman check-tk gui gui-demo gridworld q1 test
+.PHONY: setup pacman check-tk gui gui-demo gridworld q1 q2 test
 
 setup: $(VENV_READY)
 
@@ -35,8 +35,8 @@ gui-demo: check-tk
 gridworld: setup
 	"$(VENV_PYTHON)" -B gridworld.py -g BookGrid -a random -t -q -k 1
 
-q1: setup
-	"$(VENV_PYTHON)" -B autograder.py -q q1 --no-graphics
+q1 q2: setup
+	"$(VENV_PYTHON)" -B autograder.py -q $@ --no-graphics
 
 test: setup
 	"$(VENV_PYTHON)" -B autograder.py --no-graphics
