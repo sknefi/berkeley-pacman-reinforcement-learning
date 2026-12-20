@@ -33,6 +33,8 @@ make q4          # Bonusový test prioritized sweeping
 make q5          # Test Q-learningu z pozorovaných ťahov
 make q6          # Test výberu akcie pomocou epsilon-greedy
 make q7          # Test odpovede k učeniu prechodu cez most
+make q8          # Tréning a test agenta na mape smallGrid
+make q9          # Test aproximovaného Q-learningu
 make test        # Celý autograder
 ```
 
@@ -51,3 +53,5 @@ Odovzdáva sa archív so zdrojovými súbormi celého projektu a stručným opis
 - Q5 – doplnené ukladanie a aktualizácia Q-hodnôt po pozorovanom ťahu aj výber akcie s najvyššou Q-hodnotou. Autograder potvrdil 5/5 bodov.
 - Q6 – doplnený výber akcie pomocou epsilon-greedy. Agent počas tréningu občas skúsi náhodnú povolenú akciu. Autograder potvrdil 2/2 bodov.
 - Q7 – zodpovedaná otázka o spoľahlivosti učenia prechodu cez most za 50 epizód. Autograder potvrdil 1/1 bod.
+- Q8 – existujúci Q-learning agent po 2 000 tréningových hrách na mape `smallGrid` vyhral 100 zo 100 testovacích hier. Autograder potvrdil 1/1 bod.
+- Q9 – doplnený výpočet Q-hodnôt z vážených príznakov a aktualizácia ich váh. Autograder potvrdil 4/4 bodov. Na `mediumGrid` agent po 50 tréningových hrách vyhral 10 z 10 testovacích hier.
