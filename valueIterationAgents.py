@@ -136,5 +136,35 @@ class PrioritizedSweepingValueIterationAgent(ValueIterationAgent):
         ValueIterationAgent.__init__(self, mdp, discount, iterations)
 
     def runValueIteration(self):
-        "*** YOUR CODE HERE ***"
+        states = [state for state in self.mdp.getStates() if not self.mdp.isTerminal(state)]
+        predecessors = collections.defaultdict(set)
+        for state in states:
+            for action in self.mdp.getPossibleActions(state):
+                for nextState, probability in self.mdp.getTransitionStatesAndProbs(state, action):
+                    if probability > 0.0:
+                        predecessors[nextState].add(state)
+
+        def bestValue(state):
+            actions = self.mdp.getPossibleActions(state)
+            return max(
+                (self.computeQValueFromValues(state, action) for action in actions),
+                default=0.0,
+            )
+
+        queue = util.PriorityQueue()
+        for state in states:
+            difference = abs(self.values[state] - bestValue(state))
+            # The min heap gives the largest difference the lowest priority number.
+            queue.push(state, -difference)
+
+        for _ in range(self.iterations):
+            if queue.isEmpty():
+                break
+
+            state = queue.pop()
+            self.values[state] = bestValue(state)
+            for predecessor in predecessors[state]:
+                difference = abs(self.values[predecessor] - bestValue(predecessor))
+                if difference > self.theta:
+                    queue.update(predecessor, -difference)
 
