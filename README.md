@@ -30,6 +30,7 @@ make q1          # Test prvej otázky
 make q2          # Test prechodu cez most
 make q3          # Testy piatich stratégií na DiscountGrid
 make q4          # Bonusový test prioritized sweeping
+make q5          # Test Q-learningu z pozorovaných ťahov
 make test        # Celý autograder
 ```
 
@@ -45,3 +46,4 @@ Odovzdáva sa archív so zdrojovými súbormi celého projektu a stručným opis
 - Q2 – pri diskonte 0,9 a šume 0,0 agent zvolí cestu cez most. Autograder potvrdil 1/1 bod.
 - Q3 – nastavené štyri trasy k blízkemu alebo vzdialenému východu a stratégia, pri ktorej agent pokračuje v hre. Autograder potvrdil 6/6 bodov.
 - Q4 – doplnená prioritná aktualizácia hodnôt cez predchodcov a prioritný rad. Autograder potvrdil 1 bonusový bod.
+- Q5 – doplnené ukladanie a aktualizácia Q-hodnôt po pozorovanom ťahu aj výber akcie s najvyššou Q-hodnotou. Autograder potvrdil 5/5 bodov.
